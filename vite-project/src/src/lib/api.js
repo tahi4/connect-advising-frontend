@@ -86,15 +86,15 @@ export const advisor = {
       body: JSON.stringify({ status }),
     }),
 
-  addCourse: ({ advisorEmail, studentEmail, courseId, sectionId }) =>
+  addCourse: ({ studentId, courseId, sectionId }) =>
     authed('/advisors/add-course', {
       method: 'POST',
-      body: JSON.stringify({ advisorEmail, studentEmail, courseId, sectionId }),
+      body: JSON.stringify({ studentId, courseId, sectionId }),
     }),
 
-  dropCourse: ({ studentEmail, courseId, sectionId }) =>
+  dropCourse: ({ studentId, courseId, sectionId }) =>
     authed('/advisors/drop-course', {
       method: 'POST',
-      body: JSON.stringify({ studentEmail, courseId, sectionId }),
+      body: JSON.stringify({ studentId, courseId, sectionId }),
     }),
 };
