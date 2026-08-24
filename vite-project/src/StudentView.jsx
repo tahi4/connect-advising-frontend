@@ -140,9 +140,10 @@ function pickIds(row) {
   const sectionId = row?.raw?.section?.section_id ?? row?.section_id ?? row?.sectionId;
   return { courseId, sectionId };
 }
+const DEFAULT_ADVISOR_ID = 10000501;
 function pickAdvisorId(user, info) {
   if (user?.role === "advisor") return user?.id ?? user?._id ?? user?.advisor_id ?? user?.advisorId;
-  return user?.advisor_id ?? user?.advisorId ?? info?.advisor_id ?? info?.advisorId ?? 10005067;
+  return user?.advisor_id ?? user?.advisorId ?? info?.advisor_id ?? info?.advisorId ?? DEFAULT_ADVISOR_ID;
 }
 function isCreditLimitError(msg = "") { return /credit\s*limit\s*exceeded/i.test(msg); }
 
